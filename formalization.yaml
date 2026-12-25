@@ -10,10 +10,10 @@ project:
     planar ternary ring is unique up to a unique isomorphism. This is the affine form of
     M. Hall's 1943 theorem. No finiteness, Desargues or Pappus condition is assumed.
   authors:
-    - "TEMPLATE: your name as it should appear publicly"
+    - "hbghlyj"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "TEMPLATE: your name as it should appear publicly"
+    - "hbghlyj"
 
 classification:
   arxiv: ["math.CO"]
