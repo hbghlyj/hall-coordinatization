@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HallCoordinatization.affinePlane_coordinatePlane",
+    "HallCoordinatization.exists_coordinatization",
+    "HallCoordinatization.coordinatization_unique",
+    "HallCoordinatization.affinePlane_iff_exists_planarTernaryRing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

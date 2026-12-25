@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hall's coordinatization theorem from the affine incidence axioms"
+  description: >-
+    A Lean 4 proof that abstract affine planes, given only by incidence axioms, are exactly the
+    coordinate planes over planar ternary rings. Every affine plane with a coordinate frame is
+    isomorphic to such a coordinate plane compatibly with the frame, and for a fixed frame the
+    planar ternary ring is unique up to a unique isomorphism. This is the affine form of
+    M. Hall's 1943 theorem. No finiteness, Desargues or Pappus condition is assumed.
+  authors:
+    - "TEMPLATE: your name as it should appear publicly"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TEMPLATE: your name as it should appear publicly"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["51A25", "51A35", "68V20"]
+
+sources:
+  - title: "Projective planes"
+    authors:
+      - "Marshall Hall"
+    id: "doi:10.1090/S0002-9947-1943-0008892-4"
+    type: "article"
+    location: "Trans. Amer. Math. Soc. 54 (1943), 229-277"
+    relationship: "adapts"
+    note: "The affine form of the theorem is proved, with an independently written proof."
+
+status:
+  scope: >-
+    Both directions of the coordinatization theorem for affine planes of any cardinality, and
+    uniqueness of the planar ternary ring for a fixed frame. Projective planes, the passage
+    between affine and projective planes, and the comparison of rings from different frames
+    are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "AI agent writing Lean, with remote Lean checks by AXLE (Axiom Lean Engine)"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "remote Lean checking service"
+      prompting_notes: >-
+        The user asked for Hall's theorem from abstract affine incidence axioms, with no sorry or
+        unproved assumptions.
+  spend_usd: "not tracked"
+  notes: "The statements, proofs and documentation were written by the AI agent."
+
+fidelity:
+  divergences: >-
+    Hall states the result for projective planes; this project states it for affine planes.
+    The axioms for a planar ternary ring follow the now standard formulation, not Hall's wording.
+    The source article was not consulted line by line.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "No human mathematical review has been recorded yet."
+
+alignment:
+  namespace: "HallCoordinatization"
+  statements:
+    - source: "Coordinate plane over a planar ternary ring"
+      lean: "HallCoordinatization.affinePlane_coordinatePlane"
+      module: "Solution"
+      status: "adapted"
+      note: "Affine form of the converse half."
+    - source: "Coordinatization theorem"
+      lean: "HallCoordinatization.exists_coordinatization"
+      module: "Solution"
+      status: "adapted"
+      note: "Affine form; the frame goes to the standard frame."
+    - source: "Uniqueness of coordinates for a fixed frame"
+      lean: "HallCoordinatization.coordinatization_unique"
+      module: "Solution"
+      status: "adapted"
+      note: "The isomorphism of rings is itself unique."
+    - source: "Characterization of affine planes"
+      lean: "HallCoordinatization.affinePlane_iff_exists_planarTernaryRing"
+      module: "Solution"
+      status: "adapted"
+      note: "Combines existence of a frame with the two halves."
+
+acknowledgements: "Mathlib, the Lean FRO, AXLE, and the Palomar starter template."
