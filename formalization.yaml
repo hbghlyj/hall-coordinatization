@@ -6,9 +6,10 @@ project:
   description: >-
     A Lean 4 proof that abstract affine planes, given only by incidence axioms, are exactly the
     coordinate planes over planar ternary rings. Every affine plane with a coordinate frame is
-    isomorphic to such a coordinate plane compatibly with the frame, and for a fixed frame the
-    planar ternary ring is unique up to a unique isomorphism. This is the affine form of
-    M. Hall's 1943 theorem. No finiteness, Desargues or Pappus condition is assumed.
+    isomorphic to such a coordinate plane compatibly with the frame. For any two coordinatizations
+    of the same framed affine plane, there is a unique isomorphism of planar ternary rings that
+    intertwines their point maps. This is the affine form of M. Hall's 1943 theorem.
+    No finiteness, Desargues or Pappus condition is assumed.
   authors:
     - "hbghlyj"
   license: "Apache-2.0"
@@ -32,7 +33,8 @@ sources:
 status:
   scope: >-
     Both directions of the coordinatization theorem for affine planes of any cardinality, and
-    uniqueness of the planar ternary ring for a fixed frame. Projective planes, the passage
+    uniqueness of coordinatizations of a fixed framed plane, up to a unique ring isomorphism
+    intertwining their point maps. Projective planes, the passage
     between affine and projective planes, and the comparison of rings from different frames
     are not formalized.
   sorry_count: 0
@@ -62,10 +64,14 @@ fidelity:
     The source article was not consulted line by line.
 
 review:
-  status: "self-assessed"
+  status: "unchecked"
   reviewers:
     - "none"
-  notes: "No human mathematical review has been recorded yet."
+  notes: >-
+    No person has reviewed the mathematics or the fidelity of the statements. The only checks
+    are mechanical: lake build, the printed axioms of each theorem, and lake comparator,
+    which matches Solution.lean to Challenge.lean and rechecks the proofs with the Lean, con-ron
+    and nanoda kernels.
 
 alignment:
   namespace: "HallCoordinatization"
@@ -84,7 +90,10 @@ alignment:
       lean: "HallCoordinatization.coordinatization_unique"
       module: "Solution"
       status: "adapted"
-      note: "The isomorphism of rings is itself unique."
+      note: >-
+        For two coordinatizations of the same framed affine plane, there is a unique ring
+        isomorphism intertwining their point maps. Without that compatibility condition the ring
+        isomorphism need not be unique.
     - source: "Characterization of affine planes"
       lean: "HallCoordinatization.affinePlane_iff_exists_planarTernaryRing"
       module: "Solution"

@@ -29,7 +29,7 @@ theorem exists_coordinatization {P : Type u} {L : Type v} [Membership P L] [Affi
   exists_coordinatization_aux F
 
 /-- **Uniqueness.** Two coordinatizations of the same framed plane differ by a unique
-isomorphism of planar ternary rings. -/
+isomorphism of planar ternary rings that intertwines their point maps. -/
 theorem coordinatization_unique {P : Type u} {L : Type v} [Membership P L] {F : Frame P L}
     {R : Type*} {S : Type*} [PlanarTernaryRing R] [PlanarTernaryRing S]
     (c : Coordinatization F R) (c' : Coordinatization F S) :

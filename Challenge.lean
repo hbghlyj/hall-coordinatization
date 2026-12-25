@@ -15,7 +15,8 @@ Four statements are advertised.
 * `affinePlane_coordinatePlane`: the coordinate plane over a planar ternary ring is affine.
 * `exists_coordinatization`: every affine plane with a coordinate frame is isomorphic to the
   coordinate plane over some planar ternary ring, with the frame sent to the standard frame.
-* `coordinatization_unique`: for a fixed frame, the ring is unique up to a unique isomorphism.
+* `coordinatization_unique`: two coordinatizations of the same framed plane differ by a
+  unique ring isomorphism intertwining their point maps.
 * `affinePlane_iff_exists_planarTernaryRing`: hence an incidence structure is an affine plane if
   and only if it is isomorphic to such a coordinate plane.
 
@@ -118,7 +119,7 @@ theorem exists_coordinatization {P : Type u} {L : Type v} [Membership P L] [Affi
   sorry
 
 /-- **Uniqueness.** Two coordinatizations of the same framed plane differ by a unique
-isomorphism of planar ternary rings. -/
+isomorphism of planar ternary rings that intertwines their point maps. -/
 theorem coordinatization_unique {P : Type u} {L : Type v} [Membership P L] {F : Frame P L}
     {R : Type*} {S : Type*} [PlanarTernaryRing R] [PlanarTernaryRing S]
     (c : Coordinatization F R) (c' : Coordinatization F S) :
